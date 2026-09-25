@@ -2,27 +2,34 @@ package com.example.bookmyshow.models;
 
 import com.example.bookmyshow.models.enums.Feature;
 import com.example.bookmyshow.models.enums.ScreenStatus;
-import jakarta.persistence.*;
-import lombok.Data;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+import lombok.Getter;
+import lombok.Setter;
 
-import java.util.List;
+import java.util.EnumSet;
+import java.util.Set;
 
-@Data
-@Entity(name = "screens")
+@Getter
+@Setter
+@Entity
+@Table(uniqueConstraints = @UniqueConstraint(columnNames = {"theater_id", "name"}))
 public class Screen extends BaseModel {
     private String name;
 
-    @ElementCollection(fetch = FetchType.EAGER)
-    @Enumerated(value = EnumType.ORDINAL)
-    private List<Feature> features;
+    @ElementCollection
+    @Enumerated(EnumType.STRING)
+    private Set<Feature> features = EnumSet.noneOf(Feature.class);
 
-    @Enumerated(EnumType.ORDINAL)
-    private ScreenStatus status;
+    @Enumerated(EnumType.STRING)
+    private ScreenStatus status = ScreenStatus.OPERATIONAL;
 
-    @OneToMany(mappedBy = "screen")
-    private List<Seat> seats;
-
-    @ManyToOne
-    @JoinColumn(name = "theater_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Theater theater;
 }

@@ -1,7 +1,11 @@
 package com.example.bookmyshow.models.enums;
 
 public enum ScreenStatus {
-    UNDER_MAINTENANCE,
     OPERATIONAL,
-    CLOSED
+    UNDER_MAINTENANCE,
+    CLOSED;
+
+    public boolean canHostShows() {
+        return this == OPERATIONAL;
+    }
 }

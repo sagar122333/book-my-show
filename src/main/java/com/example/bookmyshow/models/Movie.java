@@ -1,24 +1,27 @@
 package com.example.bookmyshow.models;
 
-import com.example.bookmyshow.models.enums.Feature;
-import jakarta.persistence.*;
-import lombok.Data;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
+import lombok.Getter;
+import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 
-@Data
-@Entity(name = "movies")
+@Getter
+@Setter
+@Entity
 public class Movie extends BaseModel {
-
     private String title;
+
+    @Column(length = 2000)
     private String description;
+
     private String originalLanguage;
+
     private Integer releaseYear;
 
     @OneToMany(mappedBy = "movie")
-    private List<MovieRelease> movieReleases;
-
-    @ElementCollection(fetch = FetchType.EAGER)
-    @Enumerated(EnumType.ORDINAL)
-    private List<Feature> features;
+    private List<MovieRelease> releases = new ArrayList<>();
 }

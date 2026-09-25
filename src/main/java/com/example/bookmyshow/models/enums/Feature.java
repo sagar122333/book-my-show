@@ -4,6 +4,7 @@ public enum Feature {
     TWO_D,
     THREE_D,
     IMAX,
-    DOLBY_ATOMS,
-    DOLBY_VISION
+    DOLBY_ATMOS,
+    DOLBY_VISION,
+    FOUR_DX
 }

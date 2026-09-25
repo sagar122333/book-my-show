@@ -1,20 +1,25 @@
 package com.example.bookmyshow.models;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.JoinColumn;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.ManyToOne;
-import lombok.Data;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
-@Entity(name = "seats")
+@Getter
+@Setter
+@Entity
+@Table(uniqueConstraints = @UniqueConstraint(columnNames = {"screen_id", "row_label", "seat_number"}))
 public class Seat extends BaseModel {
-    private String seatNumber;
-    private Integer row;
+    private String rowLabel;
 
-    @ManyToOne
+    private int seatNumber;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private SeatClass seatClass;
 
-    @ManyToOne
-    @JoinColumn(name = "screen_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Screen screen;
 }

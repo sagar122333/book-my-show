@@ -1,10 +1,17 @@
 package com.example.bookmyshow.models;
 
 import jakarta.persistence.Entity;
-import lombok.Data;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
-@Entity(name = "seats_class")
+@Getter
+@Setter
+@Entity
+@Table(uniqueConstraints = @UniqueConstraint(columnNames = "name"))
 public class SeatClass extends BaseModel {
-    private String seatClass;
+    private String name;
+
+    private int displayOrder;
 }
